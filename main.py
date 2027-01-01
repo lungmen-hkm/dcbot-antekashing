@@ -18,11 +18,11 @@ async def on_ready():
 async def main():
     async with bot:
         await bot.load_extension("cogs.economy")
-        await bot.load_extension("cogs.bola")
-        await bot.load_extension("cogs.invest")
-        await bot.load_extension("cogs.gamble")
-        await bot.load_extension("cogs.cardgames")
-        await bot.load_extension("cogs.job")
+        await bot.load_extension("cogs.jobs")
+        await bot.load_extension("cogs.stocks")
+        await bot.load_extension("cogs.sports")
+        await bot.load_extension("cogs.casino")
+        await bot.load_extension("cogs.cards")
         await bot.start(config.TOKEN)
 
 if __name__ == "__main__":

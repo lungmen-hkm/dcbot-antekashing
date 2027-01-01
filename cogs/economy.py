@@ -249,7 +249,7 @@ class Economy(commands.Cog):
             value="\n".join([
                 fmt("lamar", "<pekerjaan>"),
                 fmt("kerja"),
-                fmt("pindah", "<pekerjaan>"),
+                fmt("ganti", "<pekerjaan>"),
                 fmt("resign")
             ])
         )

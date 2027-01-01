@@ -1,0 +1,34 @@
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpassword}
+      MARIADB_DATABASE: ${DB_NAME:-discord_bot}
+      MARIADB_USER: ${DB_USER:-antek}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-antek123}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  bot:
+    image: ghcr.io/lungmen-hkm/dcbot-antekashing:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DISCORD_TOKEN: ${DISCORD_TOKEN}
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: ${DB_USER:-antek}
+      DB_PASSWORD: ${DB_PASSWORD:-antek123}
+      DB_NAME: ${DB_NAME:-discord_bot}
+      ODDS_API_KEY: ${ODDS_API_KEY:-}
+
+volumes:
+  db_data:
